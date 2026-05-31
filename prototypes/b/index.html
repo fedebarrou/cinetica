@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica 2026 · Variación B — Data-forward</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paleta Cinetica — extraída del logo y del sitio actual */
+    --navy: #2A201D;
+    --navy-2: #3D2F2A;
+    --petrol: #5F504B;
+    --petrol-2: #7A6B64;
+    --cyan: #F5821F;
+    --cyan-bright: #FFA350;
+    --rust: #BC450E;
+    --cream: #F5F1E8;
+    --cream-2: #ECE4D2;
+    --paper: #FFFFFF;
+    --ink: #2A201D;
+    --ink-2: #4A3D38;
+    --muted: #8A7670;
+    --line: rgba(58,45,39,0.08);
+    --line-strong: rgba(58,45,39,0.16);
+    --warn: #E8A33D;
+    --good: #8A9A4D;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: 'zero'; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  ::selection { background: var(--cyan); color: #fff; }
+  #root { min-height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="i18n.jsx"></script>
+<script type="text/babel" src="primitives.jsx"></script>
+<script type="text/babel" src="landing.jsx"></script>
+<script type="text/babel" src="login.jsx"></script>
+<script type="text/babel" src="portal.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#F5F1E8"/>
+  <circle cx="38" cy="50" r="10" fill="#2A201D"/>
+  <rect x="32" y="40" width="36" height="2" fill="#2A201D" opacity="0.85"/>
+  <rect x="32" y="58" width="28" height="2" fill="#2A201D" opacity="0.85"/>
+  <text x="74" y="58" font-family="monospace" font-size="22" font-weight="700" fill="#2A201D">B</text>
+</svg>
+</template>
+</body>
+</html>

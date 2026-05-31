@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica · H — Cinético</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141110; --bg2:#1E1916; --ink:#F4EEE6; --muted:#9C8F85;
+    --orange:#F5821F; --orange2:#FFA350; --rust:#BC450E; --line:rgba(244,238,230,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--orange);}
+
+  /* nav */
+  header{position:fixed; top:0; left:0; right:0; z-index:50; }
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:78px;}
+  header img{height:24px; display:block;}
+  header .nav{display:flex; gap:8px; align-items:center;}
+  header .nav a{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); padding:8px 14px; opacity:.75;}
+  header .nav a:hover{opacity:1; color:var(--orange);}
+  header .cta{background:var(--orange); color:var(--bg); padding:10px 18px; border-radius:100px; font-weight:600; opacity:1;}
+  @media(max-width:760px){ header .nav a:not(.cta){display:none;} }
+
+  /* hero */
+  .hero{position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden;}
+  .hero canvas{position:absolute; inset:0; width:100%; height:100%;}
+  .hero::after{content:""; position:absolute; inset:0; background:radial-gradient(80% 60% at 50% 40%, transparent, var(--bg) 88%); pointer-events:none;}
+  .hero .wrap{position:relative; z-index:2; padding-top:90px; padding-bottom:60px;}
+  .hero h1{font-size:clamp(56px,12vw,180px); line-height:.86; font-weight:900; letter-spacing:-.045em; margin:24px 0 0;}
+  .hero h1 .ln{display:block;}
+  .hero h1 .ln span{display:block;}
+  .hero h1 .o{color:var(--orange);}
+  .hero .row{display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-top:48px; flex-wrap:wrap;}
+  .hero p{font-size:19px; line-height:1.5; color:var(--muted); max-width:44ch; margin:0;}
+  .hero .live{font-family:'JetBrains Mono',monospace; text-align:right;}
+  .hero .live .big{font-size:46px; font-weight:600; letter-spacing:-.02em; color:#fff;}
+  .hero .live .big b{color:var(--orange); font-size:18px; font-weight:500;}
+  .hero .live .cap{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:6px;}
+
+  /* marquee */
+  .marq{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; background:var(--bg2); overflow:hidden; white-space:nowrap;}
+  .marq .track{display:inline-flex; gap:40px; animation:scrollx 26s linear infinite; will-change:transform;}
+  .marq .track span{font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink); display:inline-flex; gap:40px; align-items:center;}
+  .marq .track span::after{content:"●"; color:var(--orange); font-size:12px;}
+  @keyframes scrollx{to{transform:translateX(-50%);}}
+
+  /* services */
+  .svc{padding:120px 0;}
+  .svc .top{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; gap:30px; flex-wrap:wrap;}
+  .svc h2{font-size:clamp(34px,5vw,60px); font-weight:800; letter-spacing:-.03em; margin:14px 0 0; line-height:1;}
+  .svc .list{border-top:1px solid var(--line);}
+  .svc .item{display:grid; grid-template-columns:70px 1fr auto; gap:30px; align-items:center; padding:30px 0; border-bottom:1px solid var(--line); cursor:default; transition:padding-left .3s, background .3s; position:relative;}
+  .svc .item:hover{padding-left:20px;}
+  .svc .item .no{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--orange);}
+  .svc .item h3{font-size:clamp(24px,3.2vw,40px); font-weight:700; letter-spacing:-.02em; margin:0; transition:color .2s;}
+  .svc .item:hover h3{color:var(--orange);}
+  .svc .item .tags{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); text-align:right; max-width:320px;}
+  @media(max-width:760px){ .svc .item{grid-template-columns:40px 1fr;} .svc .item .tags{display:none;} }
+
+  /* stats */
+  .stats{padding:110px 0; background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stats .g{display:grid; grid-template-columns:repeat(4,1fr); gap:30px;}
+  .stats .st .n{font-size:clamp(44px,6vw,86px); font-weight:900; letter-spacing:-.03em; line-height:.9; color:#fff;}
+  .stats .st .n .u{color:var(--orange); font-size:.3em; font-weight:600; letter-spacing:0;}
+  .stats .st .l{margin-top:16px; font-size:15px; color:var(--ink);}
+  .stats .st .s{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:4px;}
+  @media(max-width:760px){ .stats .g{grid-template-columns:1fr 1fr; gap:40px 20px;} }
+
+  /* values */
+  .vals{padding:120px 0;}
+  .vals .g{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:40px;}
+  .vals .v{border-top:2px solid var(--orange); padding-top:22px;}
+  .vals .v .n{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--orange);}
+  .vals .v h4{font-size:22px; font-weight:700; margin:14px 0 10px; letter-spacing:-.01em;}
+  .vals .v p{font-size:14px; line-height:1.6; color:var(--muted); margin:0;}
+  @media(max-width:760px){ .vals .g{grid-template-columns:1fr 1fr;} }
+
+  /* kinetic horizon band (subtle turbines in motion, own space) */
+  .horizon{position:relative; height:200px; background:linear-gradient(180deg,var(--bg),var(--bg2)); overflow:hidden; border-top:1px solid var(--line);}
+  .horizon svg{position:absolute; inset:0; width:100%; height:100%;}
+  .horizon .cap{position:absolute; left:40px; top:20px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); z-index:2;}
+
+  /* contact */
+  .contact{padding:120px 0;}
+  .contact h2{font-size:clamp(40px,7vw,110px); font-weight:900; letter-spacing:-.04em; line-height:.9; margin:0;}
+  .contact h2 .o{color:var(--orange);}
+  .contact .grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:50px; align-items:start;}
+  .contact .info div{padding:16px 0; border-top:1px solid var(--line);}
+  .contact .info .lbl{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+  .contact .info .val{font-size:17px; margin-top:6px;}
+  .contact .cta{display:inline-flex; margin-top:26px; background:var(--orange); color:var(--bg); font-weight:700; padding:16px 30px; border-radius:100px; font-size:15px;}
+  .contact .cta:hover{background:var(--orange2);}
+  @media(max-width:760px){ .contact .grid{grid-template-columns:1fr; gap:28px;} }
+  footer{border-top:1px solid var(--line);}
+  footer .wrap{display:flex; justify-content:space-between; padding:30px 40px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="../../index.html"><img src="../../assets/logo-full.png" alt="Cinetica"></a>
+    <nav class="nav">
+      <a href="#svc">Qué hacemos</a>
+      <a href="#stats">Cifras</a>
+      <a href="#contact" class="cta">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="flow"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Cinetica S.A. · Buenos Aires · desde 2023</div>
+    <h1>
+      <span class="ln"><span>Energía</span></span>
+      <span class="ln"><span>en <span class="o">movimiento.</span></span></span>
+    </h1>
+    <div class="row">
+      <p>Planificación, gestión y asesoramiento en materia de energía eléctrica y gas natural. Inteligencia a su servicio.</p>
+      <div class="live">
+        <div class="big" id="mw">1.180 <b>MW</b></div>
+        <div class="cap">● Demanda agregada · en vivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- SERVICES -->
+<section class="svc" id="svc">
+  <div class="wrap">
+    <div class="top">
+      <div><div class="eyebrow">— Qué hacemos</div><h2>Cinco áreas,<br>un interlocutor.</h2></div>
+      <p class="mono" style="color:var(--muted);font-size:13px;max-width:30ch;">Energía eléctrica y gas natural, de punta a punta.</p>
+    </div>
+    <div class="list" id="svclist"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="g" id="statg"></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="vals">
+  <div class="wrap">
+    <div class="eyebrow">— Cómo lo hacemos</div>
+    <div class="g">
+      <div class="v"><div class="n">01</div><h4>Convicción</h4><p>Sinceridad profesional: ofrecemos lo que realmente conviene al cliente.</p></div>
+      <div class="v"><div class="n">02</div><h4>Confianza</h4><p>Relaciones a largo plazo, basadas en la palabra y el compromiso.</p></div>
+      <div class="v"><div class="n">03</div><h4>Solidaridad</h4><p>Solidaridad y creatividad a la hora de emprender cualquier desafío.</p></div>
+      <div class="v"><div class="n">04</div><h4>Evolución</h4><p>Incorporamos nuevas tecnologías y recursos para optimizar resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KINETIC HORIZON -->
+<div class="horizon">
+  <span class="cap">— Energía renovable · en movimiento</span>
+  <svg id="horizon" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 200"></svg>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">— Contactanos</div>
+    <h2 style="margin-top:18px">Pongamos su energía<br>en <span class="o">movimiento.</span></h2>
+    <div class="grid">
+      <p class="mono" style="color:var(--muted);font-size:14px;line-height:1.7;max-width:34ch;">Brindamos servicios ágiles y eficientes con la convicción, confianza y sinceridad profesional que cada operación merece.</p>
+      <div class="info">
+        <div><div class="lbl">Dirección</div><div class="val">Andonaegui 3555, CABA — Argentina</div></div>
+        <div><div class="lbl">Teléfono</div><div class="val mono">+54-11-4545-2524 / 6876</div></div>
+        <div><div class="lbl">Email</div><div class="val mono">comercial@cineticasa.com.ar</div></div>
+        <a class="cta" href="mailto:comercial@cineticasa.com.ar">Contactanos →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span>© 2023 CINETICA S.A.</span><span>INTELIGENCIA A SU SERVICIO</span></div>
+</footer>
+
+<script>
+// marquee content
+const KW=['Energía eléctrica','Gas natural','Eficiencia energética','ISO 50.001','Mantenimiento MT/BT','Mediciones','Renovables','Mercado MEM'];
+const trackHtml='<span>'+KW.join('</span><span>')+'</span>';
+document.getElementById('track').innerHTML=trackHtml+trackHtml;
+
+// services
+const SVC=[
+  ['01','Obras y proyectos','Eléctrica · Eficiencia · Alternativas'],
+  ['02','Eficiencia energética','Renovables · ISO 50.001 · Proveedores'],
+  ['03','Gestión energética','Boca de pozo · MEM · Revisión tarifaria'],
+  ['04','Mantenimiento eléctrico','Baja y Media Tensión · Emergencias'],
+  ['05','Mediciones','Termografías · Puesta a tierra · Calidad'],
+];
+document.getElementById('svclist').innerHTML=SVC.map(s=>`<div class="item"><div class="no">${s[0]}</div><h3>${s[1]}</h3><div class="tags">${s[2]}</div></div>`).join('');
+
+// stats with count-up
+const ST=[['140','Clientes','Cartera activa','+'],['100','Subestaciones','Emergencia 7×24','+'],['14.000','Dam³ de gas','Gestión anual','+'],['21.000','MWh de energía','Gestión anual','']];
+document.getElementById('statg').innerHTML=ST.map(s=>`<div class="st"><div class="n" data-v="${s[0]}" data-p="${s[3]}">${s[3]}0</div><div class="l">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('');
+function countUp(el){
+  const raw=el.dataset.v, p=el.dataset.p; const target=parseFloat(raw.replace('.',''));
+  const dec=raw.includes('.'); const start=performance.now(), dur=1500;
+  function f(now){ const t=Math.min(1,(now-start)/dur); const e=1-Math.pow(1-t,3); let v=Math.round(target*e);
+    el.textContent=p+(dec? v.toLocaleString('es-AR'):v.toLocaleString('es-AR')); if(t<1) requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+}
+const so=new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); so.unobserve(e.target);} }),{threshold:.6});
+document.querySelectorAll('.st .n').forEach(n=>so.observe(n));
+
+// live mw
+(function(){ let mw=1180; const el=document.getElementById('mw'); setInterval(()=>{ mw=Math.max(950,mw+(Math.random()-.5)*70); el.innerHTML=Math.round(mw).toLocaleString('es-AR')+' <b>MW</b>'; },1100); })();
+
+// hero flowing energy lines
+(function(){
+  const c=document.getElementById('flow'); if(!c) return; const x=c.getContext('2d'); let w,h,t=0; const dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){ const r=c.getBoundingClientRect(); w=c.width=r.width*dpr; h=c.height=r.height*dpr; }
+  size(); addEventListener('resize',size);
+  function draw(){ x.clearRect(0,0,w,h);
+    for(let i=0;i<22;i++){ const y0=h*(i/22); x.beginPath();
+      for(let px=0;px<=w;px+=10){ const y=y0+Math.sin(px*0.003+t*0.02+i*0.5)*22*dpr+Math.sin(px*0.0012+t*0.01)*30*dpr; px===0?x.moveTo(px,y):x.lineTo(px,y); }
+      x.strokeStyle='rgba(245,130,31,'+(0.04+(i%5)*0.02)+')'; x.lineWidth=1*dpr; x.stroke(); }
+    // travelling glow
+    for(let d=0;d<5;d++){ const px=((t*2.4+d*420)%(w+120))-60; const y=h*((d*1.9)%22/22)+Math.sin(px*0.003+t*0.02)*22*dpr;
+      const g=x.createRadialGradient(px,y,0,px,y,40*dpr); g.addColorStop(0,'rgba(255,163,80,.5)'); g.addColorStop(1,'rgba(255,163,80,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(px,y,40*dpr,0,7); x.fill(); }
+    t++; requestAnimationFrame(draw); }
+  draw();
+})();
+
+// kinetic horizon — small turbines in motion, subtle, in their own band (never over content)
+(function(){
+  const svg=document.getElementById('horizon'); if(!svg) return; const O='rgba(245,130,31,0.45)', M='rgba(244,238,230,0.12)';
+  let s=`<line x1="0" y1="176" x2="1440" y2="176" stroke="${M}"/>`;
+  const set=[[120,120,0.7],[300,96,0.95],[520,128,0.6],[760,84,1.1],[1010,112,0.8],[1230,100,0.9],[1380,130,0.6]];
+  set.forEach(([px,hy,sc],i)=>{ s+=`<g transform="translate(${px},${hy}) scale(${sc})">
+    <line x1="0" y1="0" x2="0" y2="${(176-hy)/sc}" stroke="${M}"/>
+    <g style="transform-box:fill-box;transform-origin:50% 67%;animation:hspin ${9+i*2}s linear infinite">
+      <line x1="0" y1="0" x2="0" y2="-26" stroke="${O}"/><line x1="0" y1="0" x2="22" y2="13" stroke="${O}"/><line x1="0" y1="0" x2="-22" y2="13" stroke="${O}"/></g>
+    <circle cx="0" cy="0" r="2.5" fill="${O}"/></g>`; });
+  svg.innerHTML=s;
+  const st=document.createElement('style'); st.textContent='@keyframes hspin{to{transform:rotate(360deg)}}'; document.head.appendChild(st);
+})();
+</script>
+</body>
+</html>

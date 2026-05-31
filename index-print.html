@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica · Rediseño 2026 — 4 direcciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F5821F;
+    --rust: #BC450E;
+    --brown: #2A201D;
+    --brown-mid: #5F504B;
+    --cream: #F5F1E8;
+    --paper: #FFFFFF;
+    --muted: #8A7670;
+    --line: rgba(58,45,39,0.15);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--brown); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+
+  /* ─── Page setups (named @page rules) ─────────────────────── */
+  @page { margin: 0; }
+  @page cover { size: 297mm 210mm; }
+  @page va { size: 210mm 2000mm; }
+  @page vb { size: 210mm 2230mm; }
+  @page vc { size: 210mm 2000mm; }
+  @page vd { size: 210mm 2230mm; }
+  @page summary { size: 297mm 210mm; }
+
+  .page {
+    background: var(--paper);
+    margin: 12px auto;
+    overflow: hidden;
+    position: relative;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page:last-of-type { break-after: auto; page-break-after: auto; }
+  @media screen { .page { box-shadow: 0 6px 30px rgba(0,0,0,0.18); } }
+  @media print { html, body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+  /* ─── Cover ──────────────────────────────────────────── */
+  .cover {
+    page: cover;
+    width: 297mm; height: 210mm;
+    padding: 18mm 20mm;
+    background: var(--brown); color: #fff;
+    display: flex; flex-direction: column;
+  }
+  .cover .stripe { height: 6px; background: var(--orange); width: 80px; margin-bottom: 18mm; }
+  .cover h1 { font-size: 64pt; font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; margin: 0 0 6mm; }
+  .cover h1 .italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--orange); }
+  .cover .sub { font-size: 14pt; line-height: 1.45; color: rgba(255,255,255,0.78); max-width: 560pt; margin: 0; }
+  .cover .meta-row {
+    margin-top: auto; padding-top: 12mm;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    display: flex; justify-content: space-between; gap: 12mm; align-items: end;
+  }
+  .cover .meta { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9pt; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.65; }
+  .cover .meta strong { color: #fff; font-weight: 500; display: block; margin-bottom: 1mm; }
+  .cover-logo { height: 28px; width: auto; margin-bottom: 12mm; }
+
+  /* ─── Full landing pages (tall portrait) ─────────────── */
+  .full-landing {
+    width: 210mm;
+    padding: 10mm 8mm 8mm;
+    display: flex; flex-direction: column;
+  }
+  .full-landing.a { page: va; height: 2000mm; }
+  .full-landing.b { page: vb; height: 2230mm; }
+  .full-landing.c { page: vc; height: 2000mm; }
+  .full-landing.d { page: vd; height: 2230mm; }
+
+  .full-landing .head {
+    display: flex; justify-content: space-between; align-items: end;
+    border-bottom: 1px solid var(--line); padding-bottom: 4mm; margin-bottom: 5mm;
+  }
+  .full-landing .head-l { display: flex; align-items: baseline; gap: 4mm; }
+  .full-landing .letter { font-family: 'JetBrains Mono', monospace; font-size: 11pt; color: var(--orange); letter-spacing: 0.1em; font-weight: 700; }
+  .full-landing h2 { font-size: 22pt; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .full-landing .head-r { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; text-align: right; }
+  .full-landing .blurb { font-size: 9.5pt; line-height: 1.5; color: var(--muted); margin: 0 0 5mm; max-width: 100%; }
+
+  .full-landing .landing-shot {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+  }
+
+  .full-landing .foot {
+    margin-top: 5mm; padding-top: 3mm;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 8pt;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ─── Portal/comparison pages (landscape A4) ─────────── */
+  .summary {
+    page: summary;
+    width: 297mm; height: 210mm;
+    padding: 14mm 16mm;
+    display: flex; flex-direction: column;
+  }
+  .summary .head {
+    display: flex; justify-content: space-between; align-items: end;
+    border-bottom: 1px solid var(--line); padding-bottom: 4mm; margin-bottom: 6mm;
+  }
+  .summary .letter { font-family: 'JetBrains Mono', monospace; font-size: 11pt; color: var(--orange); letter-spacing: 0.1em; font-weight: 700; }
+  .summary h2 { font-size: 24pt; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .summary .head-r { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; text-align: right; max-width: 110mm; line-height: 1.5; }
+  .summary .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; min-height: 0; }
+  .summary .pane { border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; background: var(--cream); }
+  .summary .pane .label { font-family: 'JetBrains Mono', monospace; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 3mm 4mm; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.4); flex-shrink: 0; }
+  .summary .pane img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top center; display: block; }
+  .summary .foot { margin-top: 5mm; padding-top: 3mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ─── Notes (landscape A4) ──────────────────────────── */
+  .notes-page {
+    page: summary;
+    width: 297mm; height: 210mm;
+    padding: 14mm 16mm;
+    display: flex; flex-direction: column;
+  }
+  .notes-page h2 { font-size: 32pt; font-weight: 700; margin: 0 0 2mm; letter-spacing: -0.025em; }
+  .notes-page .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4mm; }
+  .notes-page .intro { font-size: 12pt; line-height: 1.5; color: var(--brown); max-width: 200mm; margin: 0 0 10mm; }
+  .notes-page .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .notes-page .note { border-top: 2px solid var(--brown); padding-top: 4mm; }
+  .notes-page .note h3 { font-size: 13pt; font-weight: 700; margin: 0 0 2mm; }
+  .notes-page .note p { font-size: 10pt; line-height: 1.55; color: var(--brown); margin: 0; }
+  .notes-page .swatch-row { display: flex; gap: 4mm; margin-top: 3mm; }
+  .notes-page .swatch { flex: 1; padding: 4mm; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 8.5pt; line-height: 1.35; }
+  .notes-page .swatch strong { display: block; font-size: 9.5pt; margin-bottom: 1mm; }
+  .notes-page .footer-row { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<!-- ─── 1. Cover ─────────────────────────────────────── -->
+<section class="page cover">
+  <img src="assets/logo-full.png" alt="Cinetica" class="cover-logo">
+  <div class="stripe"></div>
+  <h1>Rediseño<br><span class="italic">2026.</span></h1>
+  <p class="sub">Cuatro direcciones para evaluar. Misma paleta y copy textual del sitio actual; cambia el énfasis de color y el tono editorial. Decidamos juntos cuál es Cinetica 2026.</p>
+  <div class="meta-row">
+    <div class="meta">
+      <strong>Direcciones</strong>
+      A · Institutional<br>
+      B · Editorial<br>
+      D · Mid-color<br>
+      C · Colorful
+    </div>
+    <div class="meta">
+      <strong>Marca</strong>
+      Naranja #F5821F<br>
+      Marrón #5F504B<br>
+      Rust #BC450E<br>
+      Crema #F5F1E8
+    </div>
+    <div class="meta">
+      <strong>Contenido</strong>
+      Copy textual del sitio<br>
+      Tagline + Quiénes Somos<br>
+      Servicios verbatim<br>
+      Año 2023
+    </div>
+    <div class="meta" style="text-align: right">
+      <strong>Cinetica S.A.</strong>
+      Andonaegui 3555 · CABA<br>
+      cineticasa.com.ar<br>
+      Mayo 2026
+    </div>
+  </div>
+</section>
+
+<!-- ─── 2. A · Full landing ────────────────────────────── -->
+<section class="page full-landing a">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">A</span>
+      <h2>Institutional</h2>
+    </div>
+    <div class="head-r">Landing completa · scroll integral<br>Marrón cálido dominante · sobriedad</div>
+  </div>
+  <p class="blurb">Marrón cálido dominante con naranja como acento puntual. Schneider/Siemens vibe — la opción más conservadora, ideal para clientes industriales tradicionales que buscan autoridad técnica.</p>
+  <img src="print/a-full.png" alt="Variación A · Landing completa" class="landing-shot">
+  <div class="foot">
+    <span>Variación A · 01 / 04</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 3. A · Portal ─────────────────────────────────── -->
+<section class="page summary">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">A</span>
+      <h2>Institutional · Portal cliente</h2>
+    </div>
+    <div class="head-r">Dashboard energético · KPIs en vivo<br>Tabla operativa · próximos vencimientos</div>
+  </div>
+  <div class="grid">
+    <div class="pane">
+      <div class="label">Portal · resumen operativo</div>
+      <img src="print/a-portal.png" alt="">
+    </div>
+    <div class="pane">
+      <div class="label">Hero de la landing (referencia)</div>
+      <img src="print/a-landing.png" alt="">
+    </div>
+  </div>
+  <div class="foot">
+    <span>Variación A · Portal cliente</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 4. B · Full landing ────────────────────────────── -->
+<section class="page full-landing b">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">B</span>
+      <h2>Editorial</h2>
+    </div>
+    <div class="head-r">Landing completa · scroll integral<br>Crema + serif italic · tono editorial</div>
+  </div>
+  <p class="blurb">Base crema con tipografía serif italic mezclada con sans bold. Tono editorial-técnico: la marca como publicación industrial/financiera. Data viva visible desde el primer scroll.</p>
+  <img src="print/b-full.png" alt="Variación B · Landing completa" class="landing-shot">
+  <div class="foot">
+    <span>Variación B · 02 / 04</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 5. B · Portal ─────────────────────────────────── -->
+<section class="page summary">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">B</span>
+      <h2>Editorial · Portal cliente</h2>
+    </div>
+    <div class="head-r">Mismo dashboard que A, en versión editorial<br>Más data viva, menos chrome</div>
+  </div>
+  <div class="grid">
+    <div class="pane">
+      <div class="label">Portal · resumen operativo</div>
+      <img src="print/b-portal.png" alt="">
+    </div>
+    <div class="pane">
+      <div class="label">Hero de la landing (referencia)</div>
+      <img src="print/b-landing.png" alt="">
+    </div>
+  </div>
+  <div class="foot">
+    <span>Variación B · Portal cliente</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 6. D · Full landing ────────────────────────────── -->
+<section class="page full-landing d">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">D</span>
+      <h2>Mid-color</h2>
+    </div>
+    <div class="head-r">Landing completa · scroll integral<br>Editorial con bloques de naranja</div>
+  </div>
+  <p class="blurb">Base editorial de B con bloques de naranja como acentos: tarjeta en vivo del hero, KPI principal de stats, primera noticia. Vibrante sin perder formalidad — el punto medio entre B y C.</p>
+  <img src="print/d-full.png" alt="Variación D · Landing completa" class="landing-shot">
+  <div class="foot">
+    <span>Variación D · 03 / 04</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 7. D · Portal ─────────────────────────────────── -->
+<section class="page summary">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">D</span>
+      <h2>Mid-color · Portal cliente</h2>
+    </div>
+    <div class="head-r">KPI de ahorro en bloque naranja<br>Cabecera blanca con navegación clara</div>
+  </div>
+  <div class="grid">
+    <div class="pane">
+      <div class="label">Portal · resumen operativo</div>
+      <img src="print/d-portal.png" alt="">
+    </div>
+    <div class="pane">
+      <div class="label">Hero de la landing (referencia)</div>
+      <img src="print/d-landing.png" alt="">
+    </div>
+  </div>
+  <div class="foot">
+    <span>Variación D · Portal cliente</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 8. C · Full landing ────────────────────────────── -->
+<section class="page full-landing c">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">C</span>
+      <h2>Colorful</h2>
+    </div>
+    <div class="head-r">Landing completa · scroll integral<br>Naranja Cinetica como protagonista</div>
+  </div>
+  <p class="blurb">Naranja Cinetica saturado como superficie principal en hero, servicios y contacto; el marrón hace contraste. Maximum brand — la opción más expresiva y memorable.</p>
+  <img src="print/c-full.png" alt="Variación C · Landing completa" class="landing-shot">
+  <div class="foot">
+    <span>Variación C · 04 / 04</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 9. C · Portal ─────────────────────────────────── -->
+<section class="page summary">
+  <div class="head">
+    <div class="head-l">
+      <span class="letter">C</span>
+      <h2>Colorful · Portal cliente</h2>
+    </div>
+    <div class="head-r">Portal con sidebar marrón profundo<br>Estructura igual que A — palette más cálida</div>
+  </div>
+  <div class="grid">
+    <div class="pane">
+      <div class="label">Portal · resumen operativo</div>
+      <img src="print/c-portal.png" alt="">
+    </div>
+    <div class="pane">
+      <div class="label">Hero de la landing (referencia)</div>
+      <img src="print/c-landing.png" alt="">
+    </div>
+  </div>
+  <div class="foot">
+    <span>Variación C · Portal cliente</span>
+    <span>Cinetica · Rediseño 2026</span>
+  </div>
+</section>
+
+<!-- ─── 10. Notes ─────────────────────────────────────── -->
+<section class="page notes-page">
+  <div class="eyebrow">— Notas para revisión</div>
+  <h2>Cómo comparar las 4 direcciones.</h2>
+  <p class="intro">Las 4 comparten paleta (extraída del logo y header del sitio actual), copy textual y estructura de secciones. Lo que las diferencia es la <em>cantidad de color</em> en pantalla y el tono editorial.</p>
+
+  <div class="columns">
+    <div class="note">
+      <h3>Eje de color</h3>
+      <p>A es la más conservadora: marrón cálido dominante y naranja como acento puntual. C es la más expresiva: naranja saturado en grandes superficies. B y D son el medio — editorial sobrio (B) o con acentos de color (D).</p>
+    </div>
+    <div class="note">
+      <h3>Tipografía</h3>
+      <p>A y C usan Inter bold como display, sans dominante. B y D incorporan Instrument Serif italic para dar voz editorial al tagline y a las secciones — mezcla de sans técnico + serif clásico.</p>
+    </div>
+    <div class="note">
+      <h3>Paleta — hex verbatim</h3>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#F5821F"><strong>Naranja</strong>#F5821F<br>Logo</div>
+        <div class="swatch" style="background:#BC450E"><strong>Rust</strong>#BC450E<br>CTA</div>
+        <div class="swatch" style="background:#5F504B"><strong>Marrón</strong>#5F504B<br>Header sitio</div>
+        <div class="swatch" style="background:#2A201D"><strong>Brown deep</strong>#2A201D<br>Texto/superf.</div>
+      </div>
+    </div>
+    <div class="note">
+      <h3>Próximos pasos</h3>
+      <p>① Elegir una dirección (o pedir un híbrido) · ② Reemplazar placeholders de imágenes por fotos reales de obra · ③ Definir 3 casos reales para reemplazar los placeholders · ④ Confirmar alcance del portal cliente (revisión tarifaria, tickets, reportes).</p>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <span>Notas · Cinetica Rediseño 2026</span>
+    <span>cineticasa.com.ar</span>
+  </div>
+</section>
+
+<script>
+(async () => {
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const imgs = Array.from(document.images);
+    await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })));
+    setTimeout(() => window.print(), 800);
+  } catch (e) { setTimeout(() => window.print(), 1500); }
+})();
+</script>
+
+</body>
+</html>

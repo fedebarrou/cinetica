@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica · Rediseño 2026 — Variaciones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; }
+  .iframe-wrap {
+    position: absolute; inset: 0; overflow: hidden;
+    background: #0A1F2E;
+  }
+  .iframe-wrap iframe {
+    width: 100%; height: 100%; border: 0; display: block;
+  }
+  .open-btn {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    background: rgba(10,31,46,0.85); color: #3DCCC7;
+    border: 1px solid rgba(61,204,199,0.4);
+    padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; backdrop-filter: blur(8px);
+  }
+  .open-btn:hover { background: #3DCCC7; color: #0A1F2E; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+
+// Wrapper that embeds a prototype via iframe + an "open standalone" link
+function PrototypeFrame({ src, label }) {
+  return (
+    <div className="iframe-wrap">
+      <a className="open-btn" href={src} target="_blank" rel="noopener">↗ ABRIR</a>
+      <iframe src={src} title={label} />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Cinetica · Rediseño 2026"
+      subtitle="Cuatro direcciones, dos ejes: cantidad de color (poco → mucho) y temperatura visual (institucional → editorial). Cada artboard es interactivo: scroll, menú, idioma, login → portal."
+    >
+      <DCSection
+        id="institutional"
+        title="A · Institutional"
+        subtitle="Marrón cálido dominante, jerarquía sobria. Schneider/Siemens vibe. La opción más segura para clientes industriales tradicionales."
+      >
+        <DCArtboard id="a-landing" label="Landing · marketing site" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/a/index.html" label="Variación A · Landing" />
+        </DCArtboard>
+        <DCArtboard id="a-portal" label="Portal Cinetica · dashboard cliente" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/a/index.html#portal" label="Variación A · Portal" />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="editorial"
+        title="B · Editorial"
+        subtitle="Crema + serif italic + data viva. Tono editorial-técnico. La marca como publicación financiera/industrial."
+      >
+        <DCArtboard id="b-landing" label="Landing · marketing site" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/b/index.html" label="Variación B · Landing" />
+        </DCArtboard>
+        <DCArtboard id="b-portal" label="Portal Cinetica · dashboard cliente" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/b/index.html#portal" label="Variación B · Portal" />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="mid-color"
+        title="D · Mid-color"
+        subtitle="Misma base que B (cream + editorial) pero con bloques de naranja como acentos: la tarjeta en vivo, el KPI principal, la primera noticia. Vibrante sin perder formalidad."
+      >
+        <DCArtboard id="d-landing" label="Landing · marketing site" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/d/index.html" label="Variación D · Landing" />
+        </DCArtboard>
+        <DCArtboard id="d-portal" label="Portal Cinetica · dashboard cliente" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/d/index.html#portal" label="Variación D · Portal" />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="colorful"
+        title="C · Colorful"
+        subtitle="Naranja Cinetica como protagonista. Hero, sección de servicios y contacto en bloques naranja saturado; el marrón hace contraste. Maximum brand."
+      >
+        <DCArtboard id="c-landing" label="Landing · marketing site" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/c/index.html" label="Variación C · Landing" />
+        </DCArtboard>
+        <DCArtboard id="c-portal" label="Portal Cinetica · dashboard cliente" width={1440} height={900}>
+          <PrototypeFrame src="prototypes/c/index.html#portal" label="Variación C · Portal" />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="notes"
+        title="Notas"
+        subtitle="Cómo comparar y qué decidir"
+      >
+        <DCPostIt id="note-1" width={300}>
+          <strong>El eje principal</strong><br/><br/>
+          A es la opción más conservadora, C la más expresiva. B y D son el medio: editorial sobrio (B) y editorial con acento de color (D). Cualquiera funciona — la pregunta es qué tono querés para Cinetica 2026.
+        </DCPostIt>
+        <DCPostIt id="note-2" width={300}>
+          <strong>Colores fieles al sitio</strong><br/><br/>
+          Naranja <code>#F5821F</code> del logo, marrón <code>#5F504B</code> del header del sitio, naranja CTA <code>#BC450E</code>. Crema <code>#F5F1E8</code>. Sin colores inventados.
+        </DCPostIt>
+        <DCPostIt id="note-3" width={300}>
+          <strong>Copy textual</strong><br/><br/>
+          Quiénes Somos, Cómo lo Hacemos, descripciones de servicios y prioridad medioambiental: verbatim del sitio actual. Año 2023. Sin clientes o números inventados.
+        </DCPostIt>
+        <DCPostIt id="note-4" width={300}>
+          <strong>Por sumar</strong><br/><br/>
+          Reemplazar placeholders de imágenes por fotos reales de obra · completar 3 casos reales · definir si el portal cliente tendrá módulo de revisión tarifaria y/o tickets.
+        </DCPostIt>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica · G — Técnico</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE8E0; --panel:#F3F1EA; --ink:#1A1916; --ink2:#4A463F; --muted:#857F74;
+    --orange:#F5821F; --rust:#BC450E; --grid:rgba(26,25,22,.07); --line:rgba(26,25,22,.22); --line2:rgba(26,25,22,.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; color:var(--ink); font-family:'JetBrains Mono',ui-monospace,monospace;
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:28px 28px; -webkit-font-smoothing:antialiased;}
+  .sans{font-family:'Inter',system-ui,sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  .lbl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* module frame with corner ticks */
+  .mod{position:relative; background:var(--panel); border:1px solid var(--line); }
+  .mod::before,.mod::after{content:""; position:absolute; width:8px; height:8px; border:1px solid var(--ink);}
+  .mod::before{top:-1px; left:-1px; border-right:0; border-bottom:0;}
+  .mod::after{bottom:-1px; right:-1px; border-left:0; border-top:0;}
+
+  /* header */
+  header{position:sticky; top:0; z-index:40; border-bottom:1px solid var(--line); background:rgba(234,232,224,.92); backdrop-filter:blur(6px);}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:56px; font-size:11px; letter-spacing:.1em; text-transform:uppercase;}
+  header img{height:18px; display:block;}
+  header .r{display:flex; gap:22px; color:var(--muted);}
+  header .r b{color:var(--orange);}
+  @media(max-width:720px){ header .r span:nth-child(n+2){display:none;} }
+
+  /* hero */
+  .hero{padding:54px 0 64px;}
+  .hero .tag{display:flex; justify-content:space-between; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line2); padding-bottom:12px;}
+  .hero h1{font-family:'Inter',sans-serif; font-size:clamp(48px,9vw,128px); line-height:.92; font-weight:700; letter-spacing:-.03em; margin:40px 0 0; position:relative;}
+  .hero h1 .o{color:var(--orange);}
+  .hero .sub{display:grid; grid-template-columns:1.4fr 1fr; gap:40px; margin-top:40px; align-items:end;}
+  .hero .sub p{font-family:'Inter',sans-serif; font-size:18px; line-height:1.55; color:var(--ink2); margin:0; max-width:46ch;}
+  .readout{border:1px solid var(--line); background:var(--ink); color:var(--paper); padding:16px 18px;}
+  .readout .row{display:flex; justify-content:space-between; padding:7px 0; border-top:1px solid rgba(255,255,255,.1); font-size:12px;}
+  .readout .row:first-child{border-top:0;}
+  .readout .v{color:var(--orange);}
+  @media(max-width:720px){ .hero .sub{grid-template-columns:1fr; gap:24px;} }
+
+  /* generic section */
+  section.blk{padding:46px 0;}
+  .sechead{display:flex; align-items:baseline; gap:18px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:30px;}
+  .sechead .no{font-size:12px; color:var(--orange); letter-spacing:.1em;}
+  .sechead h2{font-family:'Inter',sans-serif; font-size:24px; font-weight:600; letter-spacing:-.01em; margin:0;}
+  .sechead .meta{margin-left:auto; font-size:11px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase;}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media(max-width:720px){ .two{grid-template-columns:1fr;} }
+  .pad{padding:26px;}
+  .pad p.sans{font-size:15px; line-height:1.65; color:var(--ink2); margin:0;}
+  .kv{margin-top:18px; display:flex; flex-direction:column;}
+  .kv div{display:flex; justify-content:space-between; padding:10px 0; border-top:1px dashed var(--line2); font-size:12px;}
+  .kv div span:first-child{color:var(--muted);}
+
+  /* services table */
+  table.svc{width:100%; border-collapse:collapse; font-size:13px;}
+  table.svc th{ text-align:left; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:12px 14px; border-bottom:1px solid var(--line);}
+  table.svc td{padding:16px 14px; border-bottom:1px solid var(--line2); vertical-align:top;}
+  table.svc tr:hover td{background:rgba(245,130,31,.05);}
+  table.svc .code{color:var(--orange);}
+  table.svc .nm{font-family:'Inter',sans-serif; font-weight:600; font-size:15px;}
+  table.svc .it{color:var(--ink2);}
+
+  /* params instrument grid */
+  .params{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .param{padding:24px;}
+  .param .n{font-family:'Inter',sans-serif; font-size:clamp(34px,4.5vw,54px); font-weight:700; letter-spacing:-.02em; line-height:1;}
+  .param .u{color:var(--orange); font-size:13px;}
+  .param .l{margin-top:14px; font-size:12px; color:var(--ink2);}
+  .param .s{margin-top:4px; font-size:10px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase;}
+  @media(max-width:720px){ .params{grid-template-columns:1fr 1fr;} }
+
+  /* schematic */
+  .schem{padding:30px;}
+  .schem svg{width:100%; height:auto; display:block;}
+  .schem .cap{margin-top:14px; font-size:11px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase;}
+
+  /* method flow */
+  .flow{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .step{padding:24px; position:relative;}
+  .step .n{font-size:12px; color:var(--orange);}
+  .step h4{font-family:'Inter',sans-serif; font-size:18px; font-weight:600; margin:16px 0 8px;}
+  .step p{font-family:'Inter',sans-serif; font-size:13px; line-height:1.55; color:var(--ink2); margin:0;}
+  @media(max-width:720px){ .flow{grid-template-columns:1fr 1fr;} }
+
+  /* contact */
+  .contact{padding:46px 0 70px;}
+  .cgrid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .cbox{padding:30px;}
+  .cbox h3{font-family:'Inter',sans-serif; font-size:clamp(26px,3.4vw,40px); font-weight:700; letter-spacing:-.02em; margin:0 0 24px;}
+  .cbox .line{display:flex; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line2); font-size:13px;}
+  .cbox .line span:first-child{color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:11px;}
+  .cta{display:inline-block; margin-top:24px; background:var(--rust); color:#fff; padding:14px 22px; font-size:12px; letter-spacing:.06em; text-transform:uppercase;}
+  .cta:hover{background:var(--orange);}
+  @media(max-width:720px){ .cgrid{grid-template-columns:1fr;} }
+  footer{border-top:1px solid var(--line); }
+  footer .wrap{display:flex; justify-content:space-between; padding:18px 32px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="../../index.html" style="display:flex;align-items:center;gap:12px;"><img src="../../assets/logo-full-dark.png" alt="Cinetica"><span class="lbl">/ Hoja técnica</span></a>
+    <div class="r"><span>DOC: CIN-2026-G</span><span>REV: <b>01</b></span><span>CABA · AR</span></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="tag"><span>CINETICA S.A. — Energía eléctrica + Gas natural</span><span>Desde 2023</span></div>
+    <h1 class="sans">INTELIGENCIA<br>A SU <span class="o">SERVICIO.</span></h1>
+    <div class="sub">
+      <p class="sans">Planificación, gestión y asesoramiento en materia de energía eléctrica y gas natural. Medimos, gestionamos y ejecutamos con criterio de ingeniería.</p>
+      <div class="readout">
+        <div class="row"><span>DEMANDA AGREGADA</span><span class="v" id="mw">— MW</span></div>
+        <div class="row"><span>GAS NATURAL</span><span class="v" id="gas">— m³/h</span></div>
+        <div class="row"><span>SUBESTACIONES</span><span class="v">102 / 102</span></div>
+        <div class="row"><span>UPTIME 30D</span><span class="v">99.94%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ALCANCE -->
+<section class="blk">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">01</span><h2 class="sans">Alcance · Quiénes somos</h2><span class="meta">Ref. A-01</span></div>
+    <div class="two">
+      <div class="mod pad">
+        <p class="sans">Somos un equipo de profesionales en diversas disciplinas con marcada vocación de servicio, abocados a maximizar los resultados de nuestros clientes mediante la planificación, gestión y asesoramiento en materia de energía y gas natural.</p>
+      </div>
+      <div class="mod pad">
+        <div class="lbl">Parámetros operativos</div>
+        <div class="kv">
+          <div><span>Emergencias</span><span>7×24 disponibles</span></div>
+          <div><span>Disciplinas</span><span>Multidisciplinario</span></div>
+          <div><span>Prioridad</span><span>Responsabilidad ambiental</span></div>
+          <div><span>Cobertura</span><span>Buenos Aires · AR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SERVICIOS -->
+<section class="blk">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">02</span><h2 class="sans">Servicios</h2><span class="meta">05 áreas · 1 interlocutor</span></div>
+    <div class="mod">
+      <table class="svc">
+        <thead><tr><th style="width:70px">Código</th><th style="width:230px">Área</th><th>Componentes</th></tr></thead>
+        <tbody>
+          <tr><td class="code">SVC-01</td><td class="nm">Obras y proyectos</td><td class="it">Energía eléctrica · Eficiencia energética · Energías alternativas · MT / BT</td></tr>
+          <tr><td class="code">SVC-02</td><td class="nm">Eficiencia energética</td><td class="it">Energías renovables · ISO 50.001 · Calificación de proveedores</td></tr>
+          <tr><td class="code">SVC-03</td><td class="nm">Gestión energética</td><td class="it">Gas a boca de pozo · Energía MEM · Revisión tarifaria, legal y operativa</td></tr>
+          <tr><td class="code">SVC-04</td><td class="nm">Mantenimiento eléctrico</td><td class="it">Baja tensión · Media tensión · Transformadores y TGBT · Emergencias</td></tr>
+          <tr><td class="code">SVC-05</td><td class="nm">Mediciones</td><td class="it">Termografías · Puesta a tierra · Calidad de energía · Ensayos</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PARAMETROS -->
+<section class="blk">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">03</span><h2 class="sans">Parámetros · Operación en cifras</h2><span class="meta">Gestión anual</span></div>
+    <div class="params">
+      <div class="mod param"><div class="n">+140</div><div class="l">Clientes</div><div class="s">Cartera activa</div></div>
+      <div class="mod param"><div class="n">+100</div><div class="l">Subestaciones</div><div class="s">Emergencia 7×24</div></div>
+      <div class="mod param"><div class="n">+14.000<span class="u"> Dam³</span></div><div class="l">Gas natural</div><div class="s">Gestión anual</div></div>
+      <div class="mod param"><div class="n">21.000<span class="u"> MWh</span></div><div class="l">Energía</div><div class="s">Gestión anual</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DIAGRAMA -->
+<section class="blk">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">04</span><h2 class="sans">Diagrama unifilar · Cadena de valor</h2><span class="meta">Esquema</span></div>
+    <div class="mod schem">
+      <svg viewBox="0 0 1180 240" id="schem"></svg>
+      <div class="cap">FIG. 04 — Fuente (red / renovable) → medición → gestión → cliente. Símbolos no a escala.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 METODOLOGIA -->
+<section class="blk">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">05</span><h2 class="sans">Metodología</h2><span class="meta">Proceso CIN</span></div>
+    <div class="flow">
+      <div class="mod step"><div class="n">01 · CONVICCIÓN</div><h4>Sinceridad profesional</h4><p>Ofrecemos lo que realmente conviene al cliente.</p></div>
+      <div class="mod step"><div class="n">02 · CONFIANZA</div><h4>Relaciones a largo plazo</h4><p>Basadas en la palabra y el compromiso.</p></div>
+      <div class="mod step"><div class="n">03 · SOLIDARIDAD</div><h4>Creatividad</h4><p>A la hora de emprender cualquier desafío.</p></div>
+      <div class="mod step"><div class="n">04 · EVOLUCIÓN</div><h4>Nuevas tecnologías</h4><p>Incorporamos recursos para optimizar resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="wrap reveal">
+    <div class="sechead"><span class="no">06</span><h2 class="sans">Contacto</h2><span class="meta">Respuesta en 24 hs</span></div>
+    <div class="cgrid">
+      <div class="mod cbox">
+        <h3 class="sans">Conversemos sobre su operación.</h3>
+        <div class="line"><span>Dirección</span><span>Andonaegui 3555, CABA</span></div>
+        <div class="line"><span>Teléfono</span><span>+54-11-4545-2524 / 6876</span></div>
+        <div class="line"><span>Teléfono</span><span>+54-11-4544-3731</span></div>
+        <div class="line"><span>Email</span><span>comercial@cineticasa.com.ar</span></div>
+        <a class="cta" href="mailto:comercial@cineticasa.com.ar">Enviar mensaje →</a>
+      </div>
+      <div class="mod cbox">
+        <div class="lbl">Prioridad declarada</div>
+        <p class="sans" style="font-size:22px;line-height:1.35;font-weight:500;margin:18px 0 0;">Fortalecer la responsabilidad con el <span style="color:var(--orange)">medioambiente</span>.</p>
+        <div class="kv" style="margin-top:28px">
+          <div><span>Certificaciones</span><span>ISO 50.001</span></div>
+          <div><span>Mercado</span><span>MEM · Boca de pozo</span></div>
+          <div><span>Renovables</span><span>Alianzas estratégicas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span>© 2023 CINETICA S.A.</span><span>DOC CIN-2026-G · REV 01</span><span>INTELIGENCIA A SU SERVICIO</span></div>
+</footer>
+
+<script>
+// live readout
+(function(){
+  let mw=1180, gas=820;
+  const mwEl=document.getElementById('mw'), gasEl=document.getElementById('gas');
+  function tick(){ mw=Math.max(900,mw+(Math.random()-.5)*60); gas=Math.max(700,gas+(Math.random()-.5)*40);
+    mwEl.textContent=Math.round(mw).toLocaleString('es-AR')+' MW'; gasEl.textContent=Math.round(gas).toLocaleString('es-AR')+' m³/h'; }
+  tick(); setInterval(tick,1100);
+})();
+
+// single-line schematic with a subtle turbine symbol as the renewable source node
+(function(){
+  const svg=document.getElementById('schem'); if(!svg) return;
+  const ink='#1A1916', O='#F5821F', mut='rgba(26,25,22,.45)';
+  function node(x,label){ return `<rect x="${x}" y="92" width="150" height="56" fill="none" stroke="${ink}"/>
+    <text x="${x+75}" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="${ink}">${label}</text>`; }
+  function wire(x1,x2){ return `<line x1="${x1}" y1="120" x2="${x2}" y2="120" stroke="${ink}"/><polygon points="${x2-8},116 ${x2},120 ${x2-8},124" fill="${ink}"/>`; }
+  let s='';
+  // renewable source symbol (turbine) top-left, feeding the first node — subtle, in its own space
+  s+=`<g stroke="${mut}"><line x1="70" y1="120" x2="70" y2="50"/>`
+    +`<g style="transform-box:fill-box;transform-origin:50% 67%;animation:gspin 7s linear infinite">`
+    +`<line x1="70" y1="50" x2="70" y2="22" stroke="${O}"/><line x1="70" y1="50" x2="94" y2="64" stroke="${O}"/><line x1="70" y1="50" x2="46" y2="64" stroke="${O}"/></g>`
+    +`<circle cx="70" cy="50" r="3" fill="${O}"/></g>`
+    +`<text x="70" y="140" text-anchor="middle" font-size="10" fill="${mut}" font-family="JetBrains Mono,monospace">FUENTE</text>`;
+  s+=wire(70,150);
+  const nodes=[['MEDICIÓN',150],['GESTIÓN',400],['EFICIENCIA',650],['CLIENTE',900]];
+  nodes.forEach((n,i)=>{ s+=node(n[1],n[0]); if(i<nodes.length-1) s+=wire(n[1]+150, nodes[i+1][1]); });
+  // dimension line under
+  s+=`<line x1="150" y1="186" x2="1050" y2="186" stroke="${mut}"/><line x1="150" y1="181" x2="150" y2="191" stroke="${mut}"/><line x1="1050" y1="181" x2="1050" y2="191" stroke="${mut}"/>`
+    +`<text x="600" y="206" text-anchor="middle" font-size="10" fill="${mut}" font-family="JetBrains Mono,monospace">CADENA DE GESTIÓN ENERGÉTICA · CINETICA</text>`;
+  svg.innerHTML=s;
+  const st=document.createElement('style'); st.textContent='@keyframes gspin{to{transform:rotate(360deg)}}'; document.head.appendChild(st);
+})();
+
+const io=new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'-6% 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

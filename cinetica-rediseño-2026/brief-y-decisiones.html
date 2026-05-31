@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cinetica 2026 · Brief y decisiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F5821F;
+    --rust: #BC450E;
+    --brown: #2A201D;
+    --brown-mid: #5F504B;
+    --cream: #F5F1E8;
+    --paper: #FFFFFF;
+    --muted: #8A7670;
+    --line: rgba(58,45,39,0.15);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream); }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--brown);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  ::selection { background: var(--orange); color: #fff; }
+
+  .doc { max-width: 880px; margin: 0 auto; padding: 56px 48px 80px; }
+
+  header.cover {
+    background: var(--brown);
+    color: #fff;
+    margin: -56px -48px 48px;
+    padding: 56px 48px;
+    position: relative;
+  }
+  header.cover .stripe { height: 5px; width: 64px; background: var(--orange); margin-bottom: 32px; }
+  header.cover .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  header.cover h1 {
+    font-size: 52px;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  header.cover p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.78);
+    max-width: 620px;
+    margin: 0;
+  }
+  header.cover .meta {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 56px 0 8px;
+    padding-top: 32px;
+    border-top: 2px solid var(--brown);
+  }
+  h2 .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 32px 0 4px;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0 0 16px; }
+
+  .lead {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--brown);
+    margin: 16px 0 32px;
+    max-width: 680px;
+  }
+
+  .qa {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--orange);
+    padding: 24px 28px;
+    margin: 16px 0;
+  }
+  .qa .q-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .qa .q {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--brown);
+  }
+  .qa .a-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+  .qa .a {
+    font-size: 15px;
+    color: var(--brown);
+    line-height: 1.55;
+  }
+  .qa .a ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .qa .a li { margin-bottom: 4px; }
+  .qa .a code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--cream);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin: 24px 0 32px;
+    border: 1px solid var(--line);
+  }
+  .palette div {
+    aspect-ratio: 1.2;
+    padding: 14px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .palette div strong { font-weight: 600; font-size: 13px; }
+  .palette div small { opacity: 0.75; font-size: 10px; }
+
+  .decisions {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 32px 36px;
+    margin: 24px 0;
+  }
+  .decisions .row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .decisions .row:first-child { border-top: 0; padding-top: 0; }
+  .decisions .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .decisions .value { font-size: 15px; }
+  .decisions .value strong { color: var(--orange); }
+
+  .variations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .variations .var {
+    border: 1px solid var(--line);
+    padding: 24px 24px 20px;
+    background: var(--paper);
+    position: relative;
+  }
+  .variations .var .letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .variations .var h4 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.015em;
+  }
+  .variations .var p {
+    font-size: 14px;
+    color: var(--brown);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .next-steps {
+    background: var(--brown);
+    color: #fff;
+    padding: 36px 40px;
+    margin: 48px -8px 0;
+  }
+  .next-steps .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .next-steps h3 {
+    color: #fff;
+    font-size: 24px;
+    margin: 0 0 20px;
+  }
+  .next-steps ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .next-steps li {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .next-steps li::marker { color: var(--orange); font-weight: 700; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; padding: 18mm; }
+    header.cover { margin: -18mm -18mm 12mm; padding: 18mm; }
+    .qa, .decisions, .variations .var { break-inside: avoid; }
+    .next-steps { margin: 24px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <header class="cover">
+    <div class="stripe"></div>
+    <div class="eyebrow">Brief & Decisiones · Mayo 2026</div>
+    <h1>Cinetica · Rediseño 2026.</h1>
+    <p>Documento de preguntas, respuestas y decisiones tomadas durante el proceso de diseño de las 4 variaciones del nuevo sitio cineticasa.com.ar.</p>
+    <div class="meta">
+      <span>Cinetica S.A.</span>
+      <span>Andonaegui 3555 · CABA</span>
+      <span>cineticasa.com.ar</span>
+    </div>
+  </header>
+
+  <p class="lead">Este documento resume el proceso de descubrimiento: las preguntas que hicimos antes de empezar, las respuestas que diste, y cómo esas respuestas se tradujeron en las 4 direcciones de diseño entregadas.</p>
+
+  <!-- ─── Ronda 1: Brief inicial ─────────────────────────── -->
+  <h2><span class="num">— Ronda 01</span>Brief inicial</h2>
+  <p>Después de leer el sitio actual, te hicimos 12 preguntas para entender alcance, estilo y prioridades.</p>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 01</div>
+    <div class="q">¿Qué alcance querés ver en este primer mockup?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Flow completo: marketing + acceso clientes.</strong> Significa que cada variación incluye landing pública + login + portal cliente con dashboard.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 02</div>
+    <div class="q">Dirección estética general</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Corporativo serio / institucional</strong> (tipo Schneider, Siemens). Es el ancla de la variación A, pero también informa a B, C y D — todas mantienen sobriedad institucional.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 03</div>
+    <div class="q">¿Cuántas variaciones querés explorar?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a">Inicial: <strong>2 direcciones lado a lado.</strong> Luego ampliamos a 4 cuando pediste agregar una "colorful" y una "intermedia".</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 04</div>
+    <div class="q">¿Mantenemos los colores actuales o los renovamos?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Mantener paleta actual.</strong> Después corregimos: la paleta real del sitio es naranja sobre marrón (no azul/cyan como suponía inicialmente). Los hex se extrajeron directamente del logo y screenshot del sitio actual.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 05</div>
+    <div class="q">¿Qué destacar en el hero?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a">Multi: 
+      <ul>
+        <li>Tagline "Inteligencia a su servicio." grande</li>
+        <li>Números/stats clave (+140 clientes, +21.000 MWh)</li>
+        <li>Imagen/video de instalación industrial</li>
+        <li>Servicios principales como cards</li>
+      </ul>
+      Las 4 variaciones implementan estos 4 elementos con jerarquías distintas.
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 06</div>
+    <div class="q">Secciones prioritarias</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a">Todas seleccionadas: Quiénes somos, Qué hacemos, Cómo lo hacemos, Casos, Stats, Acceso clientes, Noticias, Contacto. Las 4 variaciones tienen todas las secciones en el mismo orden.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 07</div>
+    <div class="q">¿Qué tan interactivo?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Prototipo navegable.</strong> Implementado: scroll integral con anchors, menú con hover dropdown, toggle de idioma ES/EN, flujo de login → portal cliente operativo en demo (cualquier credencial entra).</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 08</div>
+    <div class="q">¿Wow factor moderno?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a">Multi:
+      <ul>
+        <li>Animación de fondo (líneas de energía, ondas)</li>
+        <li>Visualización de datos en tiempo real (mock)</li>
+      </ul>
+      Implementado: canvas animado de líneas de energía en hero + sparklines que se actualizan cada 900ms en hero y portal.
+    </div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 09</div>
+    <div class="q">Tono de la copy</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a">Inicialmente: "reescribir más directo y moderno". Después pediste corregir a <strong>"fidelidad al sitio actual"</strong> — todo el copy ahora es textual del sitio cineticasa.com.ar.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 10</div>
+    <div class="q">¿Qué hacemos con las imágenes?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Placeholders</strong> rayados con etiqueta mono. Para reemplazar por fotos reales de tu archivo cuando definamos dirección.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 11</div>
+    <div class="q">Idioma del mockup</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Español + toggle a inglés.</strong> Implementado en todas las variaciones con cambio en vivo desde el header.</div>
+  </div>
+
+  <!-- ─── Ronda 2: Fidelidad a marca ─────────────────────── -->
+  <h2><span class="num">— Ronda 02</span>Fidelidad al manual de marca</h2>
+  <p>Después de la primera entrega, identificaste que la paleta no era la real (yo había supuesto azul/cyan; la marca es naranja/marrón). Esta ronda corrigió todo desde la fuente.</p>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 12</div>
+    <div class="q">Subiste el logo oficial (PNG en alta)</div>
+    <div class="a-label">Resultado</div>
+    <div class="a">Extracción exacta de hex por análisis de píxeles del logo y del screenshot del sitio. Se generaron 3 versiones del logo: full (wordmark blanco), full-dark (wordmark oscuro para fondos claros) y mark-only (sólo la pelota naranja).</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 13</div>
+    <div class="q">Fidelidad de copy</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Textos casi textuales del sitio.</strong> Recopilado verbatim: tagline, Quiénes Somos, Cómo lo Hacemos (con la prioridad medioambiental), descripción de Asesoramiento Energético, Eficiencia, Renovables, ISO 50.001, y las 2 noticias originales.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 14</div>
+    <div class="q">¿Mantener datos inventados o quitarlos?</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>Quitar todo dato inventado.</strong> Removidos: "Textil Norte S.A.", "Mariano R.", "USD 187k", "1998", años inventados, casos con números falsos. Los stats mostrados (+140, +100, 14.000 Dam³, 21.000 MWh) sí son del sitio real.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q-label">Pregunta 15</div>
+    <div class="q">Año de fundación</div>
+    <div class="a-label">Respuesta</div>
+    <div class="a"><strong>2023.</strong> Usado en hero ("Cinetica S.A. · Buenos Aires · desde 2023") y footer.</div>
+  </div>
+
+  <!-- ─── Paleta resultante ──────────────────────────────── -->
+  <h2><span class="num">— Sistema</span>Paleta de marca</h2>
+  <p>Hex extraídos directamente del logo y del header del sitio actual. Sin colores inventados.</p>
+
+  <div class="palette">
+    <div style="background:#F5821F"><strong>Naranja</strong><span>#F5821F<br><small>Logo · acentos</small></span></div>
+    <div style="background:#BC450E"><strong>Rust</strong><span>#BC450E<br><small>CTA · Acceso clientes</small></span></div>
+    <div style="background:#5F504B"><strong>Marrón</strong><span>#5F504B<br><small>Header del sitio</small></span></div>
+    <div style="background:#2A201D"><strong>Brown deep</strong><span>#2A201D<br><small>Texto · superficies</small></span></div>
+    <div style="background:#F5F1E8;color:#5F504B"><strong>Crema</strong><span>#F5F1E8<br><small>Fondo · breathing</small></span></div>
+  </div>
+
+  <!-- ─── 4 Variaciones ──────────────────────────────────── -->
+  <h2><span class="num">— Entrega</span>Las 4 direcciones</h2>
+  <p>Cada variación es un prototipo HTML independiente con landing + login + portal cliente. Comparten paleta y copy; cambia el énfasis de color y el tono editorial.</p>
+
+  <div class="variations">
+    <div class="var">
+      <div class="letter">A</div>
+      <h4>Institutional</h4>
+      <p>Marrón cálido dominante, naranja como acento puntual. Schneider/Siemens vibe — la opción más conservadora.</p>
+    </div>
+    <div class="var">
+      <div class="letter">B</div>
+      <h4>Editorial</h4>
+      <p>Base crema + serif italic + data viva. Tono editorial-técnico: la marca como publicación industrial.</p>
+    </div>
+    <div class="var">
+      <div class="letter">D</div>
+      <h4>Mid-color</h4>
+      <p>Base editorial con bloques de naranja como acentos: tarjeta en vivo, KPI principal, primera noticia.</p>
+    </div>
+    <div class="var">
+      <div class="letter">C</div>
+      <h4>Colorful</h4>
+      <p>Naranja Cinetica como protagonista en hero, servicios y contacto. Maximum brand — la más expresiva.</p>
+    </div>
+  </div>
+
+  <!-- ─── Resumen de decisiones ──────────────────────────── -->
+  <h2><span class="num">— Resumen</span>Decisiones de diseño</h2>
+
+  <div class="decisions">
+    <div class="row">
+      <div class="label">Tipografía</div>
+      <div class="value"><strong>Inter</strong> para texto general · <strong>JetBrains Mono</strong> para datos y métricas · <strong>Instrument Serif</strong> italic solo en B y D para tono editorial.</div>
+    </div>
+    <div class="row">
+      <div class="label">Identidad</div>
+      <div class="value">Logo Cinetica real (PNG procesado en 3 versiones según contraste de fondo).</div>
+    </div>
+    <div class="row">
+      <div class="label">Idioma</div>
+      <div class="value">Español primario + toggle a inglés disponible en todas las pantallas (header, login, portal).</div>
+    </div>
+    <div class="row">
+      <div class="label">Wow factor</div>
+      <div class="value">Animación canvas de líneas de energía en hero · sparklines en vivo (actualización cada 900ms) · counters animados en stats al hacer scroll.</div>
+    </div>
+    <div class="row">
+      <div class="label">Portal cliente</div>
+      <div class="value">Dashboard con KPIs energéticos, gráfico de demanda 24h, alertas activas, tabla de tickets de mantenimiento, próximos vencimientos. Datos demo, sin clientes inventados.</div>
+    </div>
+    <div class="row">
+      <div class="label">Navegación</div>
+      <div class="value">Cada landing scrollea internamente. Botón "Acceso clientes" → login → portal (cualquier credencial sirve en demo). Volver al sitio desde el portal.</div>
+    </div>
+  </div>
+
+  <!-- ─── Pendientes ─────────────────────────────────────── -->
+  <div class="next-steps">
+    <div class="eyebrow">— Próximos pasos</div>
+    <h3>Para cerrar el rediseño</h3>
+    <ol>
+      <li><strong>Elegir una dirección</strong> (A, B, C, D) o pedir un híbrido entre dos.</li>
+      <li><strong>Reemplazar placeholders</strong> de imágenes por fotos reales de obra del archivo Cinetica.</li>
+      <li><strong>Casos:</strong> definir 3 proyectos reales para reemplazar los <code>[Caso reciente · sector]</code> que dejé como placeholder.</li>
+      <li><strong>Portal cliente:</strong> confirmar alcance real — ¿revisión tarifaria? ¿tickets? ¿reportes ISO 50.001? Esto define qué de la demo sobrevive.</li>
+      <li><strong>Casos legales:</strong> revisar el botón "Conocer al equipo" en Quiénes Somos — agregar página de equipo o quitar.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <span>Cinetica · Rediseño 2026 · Brief</span>
+    <span>cineticasa.com.ar</span>
+  </footer>
+</div>
+
+</body>
+</html>
